@@ -1,10 +1,17 @@
 export function createModals({ dom, formatNumber, uiState, makeTone, getGameScene }) {
+  function syncModalBodyState() {
+    const hasVisibleModal = document.querySelector(".overlay.is-visible");
+    document.body.classList.toggle("has-modal-open", Boolean(hasVisibleModal));
+  }
+
   function openModal(modal) {
     modal?.classList.add("is-visible");
+    syncModalBodyState();
   }
 
   function closeModal(modal) {
     modal?.classList.remove("is-visible");
+    syncModalBodyState();
   }
 
   function hideGameOverlay() {
@@ -12,6 +19,7 @@ export function createModals({ dom, formatNumber, uiState, makeTone, getGameScen
     dom.overlay.classList.remove("is-lose");
     dom.overlayStats.innerHTML = "";
     dom.overlayActions.innerHTML = "";
+    syncModalBodyState();
   }
 
   function showGameOverlay(type, score) {
@@ -59,6 +67,7 @@ export function createModals({ dom, formatNumber, uiState, makeTone, getGameScen
     });
     dom.overlayActions.append(restartButton);
     dom.overlay.classList.add("is-visible");
+    syncModalBodyState();
   }
 
   return {

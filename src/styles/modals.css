@@ -1,12 +1,17 @@
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: 120;
   display: none;
   place-items: center;
   padding: 24px;
   background: rgba(58, 38, 20, 0.38);
   backdrop-filter: blur(4px);
+}
+
+body.has-modal-open .screen {
+  filter: blur(4px);
+  pointer-events: none;
 }
 
 .overlay.is-visible {

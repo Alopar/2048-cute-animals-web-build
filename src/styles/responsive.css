@@ -61,12 +61,21 @@
   }
 
   .top-bar {
-    flex-direction: column;
-    align-items: center;
+    min-height: 72px;
   }
 
   .logo {
     width: 180px;
+  }
+
+  .top-menu-trigger {
+    width: 56px;
+    height: 56px;
+    left: 0;
+  }
+
+  .top-actions {
+    top: calc(100% - 22px);
   }
 
   .game-card {

@@ -18,13 +18,24 @@
 <body>
   <main class="screen screen-v2" aria-label="Игра 2048 Зверушки">
     <section class="top-bar">
+      <button
+        id="topMenuToggle"
+        class="top-menu-trigger"
+        type="button"
+        aria-label="Открыть меню"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="topActionsMenu"
+      >
+        <img src="source/sprites/ui/menu_button.png" alt="">
+      </button>
       <img class="logo" src="source/sprites/common/logo-removebg-preview.png" alt="2048 Зверушки">
-      <div class="top-actions">
+      <div id="topActionsMenu" class="top-actions" role="menu" aria-hidden="true">
         <button id="openTutorial" class="top-menu-button" type="button" aria-label="Как играть">
           <img src="source/sprites/ui/tutorial_button.png" alt="">
         </button>
         <button id="openSettings" class="top-menu-button" type="button" aria-label="Настройки">
-          <img src="source/sprites/ui/menu_button.png" alt="">
+          <img src="source/sprites/ui/settings_button.png" alt="">
         </button>
         <button id="newGame" class="top-menu-button" type="button" aria-label="Новая игра">
           <img src="source/sprites/ui/restart_button.png" alt="">

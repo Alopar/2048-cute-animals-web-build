@@ -3,6 +3,8 @@ export function getDom() {
     scoreEl: document.querySelector("#score"),
     nextTileEl: document.querySelector("#nextTile"),
     evolutionEl: document.querySelector("#evolution"),
+    topMenuToggleButton: document.querySelector("#topMenuToggle"),
+    topActionsMenu: document.querySelector("#topActionsMenu"),
     openTutorialButton: document.querySelector("#openTutorial"),
     openSettingsButton: document.querySelector("#openSettings"),
     soundToggle: document.querySelector("#soundToggle"),

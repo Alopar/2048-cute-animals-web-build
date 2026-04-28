@@ -54,16 +54,40 @@ const MainSceneClass = createMainScene({
 });
 
 function bindUiEvents() {
+  function setTopMenuOpen(isOpen) {
+    if (!dom.topActionsMenu || !dom.topMenuToggleButton) {
+      return;
+    }
+    dom.topActionsMenu.classList.toggle("is-open", isOpen);
+    dom.topActionsMenu.setAttribute("aria-hidden", String(!isOpen));
+    dom.topMenuToggleButton.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  setTopMenuOpen(false);
+  dom.topMenuToggleButton?.addEventListener("click", () => {
+    const isOpen = dom.topMenuToggleButton.getAttribute("aria-expanded") === "true";
+    setTopMenuOpen(!isOpen);
+  });
+
   dom.soundToggle.addEventListener("click", audio.toggleSound);
   dom.musicToggle.addEventListener("click", audio.toggleMusic);
-  dom.newGameButton.addEventListener("click", () => modals.openModal(dom.restartConfirmModal));
+  dom.newGameButton.addEventListener("click", () => {
+    setTopMenuOpen(false);
+    modals.openModal(dom.restartConfirmModal);
+  });
   dom.confirmRestartButton.addEventListener("click", () => {
     modals.closeModal(dom.restartConfirmModal);
     gameScene?.restartGame();
     audio.makeTone(520, 0.08, 0.045);
   });
-  dom.openTutorialButton.addEventListener("click", () => modals.openModal(dom.tutorialModal));
-  dom.openSettingsButton.addEventListener("click", () => modals.openModal(dom.settingsModal));
+  dom.openTutorialButton.addEventListener("click", () => {
+    setTopMenuOpen(false);
+    modals.openModal(dom.tutorialModal);
+  });
+  dom.openSettingsButton.addEventListener("click", () => {
+    setTopMenuOpen(false);
+    modals.openModal(dom.settingsModal);
+  });
   dom.closeModalButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const target = document.querySelector(button.getAttribute("data-close-modal"));
@@ -79,9 +103,21 @@ function bindUiEvents() {
   });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
+      setTopMenuOpen(false);
       modals.closeModal(dom.tutorialModal);
       modals.closeModal(dom.settingsModal);
       modals.closeModal(dom.restartConfirmModal);
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!dom.topActionsMenu || !dom.topMenuToggleButton) {
+      return;
+    }
+    const clickedInsideMenu = dom.topActionsMenu.contains(event.target);
+    const clickedMenuButton = dom.topMenuToggleButton.contains(event.target);
+    if (!clickedInsideMenu && !clickedMenuButton) {
+      setTopMenuOpen(false);
     }
   });
 }
