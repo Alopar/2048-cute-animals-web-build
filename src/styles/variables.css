@@ -1,0 +1,12 @@
+:root {
+  --mint: #b8e0c8;
+  --card: rgba(255, 248, 231, 0.88);
+  --card-solid: #fff8e7;
+  --brown: #6f4726;
+  --dark-brown: #4d311a;
+  --accent: #f0a840;
+  --accent-dark: #b96f2a;
+  --grid-bg: #ead8bf;
+  --cell-bg: #d9c3a5;
+  --shadow: rgba(82, 52, 28, 0.28);
+}

@@ -1,0 +1,88 @@
+@media (max-width: 980px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .screen {
+    padding: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+
+  .screen-v2 {
+    padding: 16px 16px 126px;
+  }
+
+  .left-column,
+  .right-column {
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
+
+  .left-column {
+    order: 1;
+  }
+
+  .game-card {
+    order: 2;
+  }
+
+  .right-column {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .next-card,
+  .new-game-button {
+    grid-column: span 2;
+  }
+
+  .evolution {
+    overflow-x: auto;
+    overflow-y: hidden;
+    grid-template-columns: repeat(11, 58px);
+    justify-content: start;
+  }
+
+  .top-bar {
+    width: min(520px, 100%);
+  }
+}
+
+@media (max-width: 560px) {
+  .screen {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .screen-v2 {
+    padding: 12px 12px 118px;
+  }
+
+  .top-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .logo {
+    width: 180px;
+  }
+
+  .game-card {
+    padding: 9px;
+  }
+
+  .right-column {
+    grid-template-columns: 1fr;
+  }
+
+  .next-card,
+  .new-game-button {
+    grid-column: auto;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2048 Зверушки</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@4.0.0/dist/phaser.min.js"></script>
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/modals.css">
+  <link rel="stylesheet" href="src/styles/responsive.css">
+</head>
+<body>
+  <main class="screen screen-v2" aria-label="Игра 2048 Зверушки">
+    <section class="top-bar">
+      <img class="logo" src="source/sprites/common/logo-removebg-preview.png" alt="2048 Зверушки">
+      <div class="top-actions">
+        <button id="openTutorial" class="top-menu-button" type="button" aria-label="Как играть">
+          <img src="source/sprites/ui/tutorial_button.png" alt="">
+        </button>
+        <button id="openSettings" class="top-menu-button" type="button" aria-label="Настройки">
+          <img src="source/sprites/ui/menu_button.png" alt="">
+        </button>
+        <button id="newGame" class="top-menu-button" type="button" aria-label="Новая игра">
+          <img src="source/sprites/ui/restart_button.png" alt="">
+        </button>
+      </div>
+    </section>
+
+    <section class="game-card" aria-label="Игровое поле">
+      <div class="score-chip" aria-live="polite">
+        <span class="label">Счёт</span>
+        <span id="score" class="value">0</span>
+      </div>
+      <div id="game"></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="evolution" class="evolution" aria-label="Цепочка эволюции животных"></section>
+  </main>
+
+  <section id="overlay" class="overlay" aria-modal="true" role="dialog">
+    <div class="overlay-panel">
+      <h2 id="overlayTitle" class="overlay-title">Победа!</h2>
+      <p id="overlayText" class="overlay-text">Счёт: 0</p>
+      <div id="overlayStats" class="overlay-stats"></div>
+      <div id="overlayActions" class="overlay-actions"></div>
+    </div>
+  </section>
+
+  <section id="tutorialModal" class="overlay" aria-modal="true" role="dialog" aria-labelledby="tutorialTitle">
+    <div class="overlay-panel">
+      <h2 id="tutorialTitle" class="overlay-title">Как играть</h2>
+      <p class="overlay-text">Объединяйте одинаковых зверушек, чтобы получить новых и набрать больше очков.</p>
+      <div class="arrows" aria-hidden="true">
+        <span class="arrow-key up">↑</span>
+        <span class="arrow-key left">←</span>
+        <span class="arrow-key down">↓</span>
+        <span class="arrow-key right">→</span>
+      </div>
+      <ul class="modal-list">
+        <li>Используйте стрелки, свайп или перетаскивание для хода.</li>
+        <li>Новые зверушки появляются после каждого успешного движения.</li>
+        <li>Старайтесь собрать максимальный уровень эволюции.</li>
+      </ul>
+      <div class="overlay-actions">
+        <button class="overlay-button primary" data-close-modal="#tutorialModal" type="button">Закрыть</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="settingsModal" class="overlay" aria-modal="true" role="dialog" aria-labelledby="settingsTitle">
+    <div class="overlay-panel">
+      <h2 id="settingsTitle" class="overlay-title">Настройки</h2>
+      <p class="overlay-text">Управляйте звуками игры.</p>
+      <div class="settings-grid">
+        <button id="soundToggle" class="icon-button" type="button" aria-label="Включить или выключить звуки">
+          <img src="source/sprites/ui/sound_button.png" alt="">
+        </button>
+        <button id="musicToggle" class="icon-button" type="button" aria-label="Включить или выключить музыку">
+          <img src="source/sprites/ui/music_button.png" alt="">
+        </button>
+      </div>
+      <div class="overlay-actions">
+        <button class="overlay-button primary" data-close-modal="#settingsModal" type="button">Закрыть</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="restartConfirmModal" class="overlay" aria-modal="true" role="dialog" aria-labelledby="restartConfirmTitle">
+    <div class="overlay-panel">
+      <h2 id="restartConfirmTitle" class="overlay-title">Заново</h2>
+      <p class="overlay-text">Игра будет перезапущена, а текущий прогресс сброшен.</p>
+      <div class="overlay-actions">
+        <button id="confirmRestart" class="overlay-button primary" type="button">Заново</button>
+        <button class="overlay-button" data-close-modal="#restartConfirmModal" type="button">Закрыть</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="src/js/app/init.js?v=2"></script>
+</body>
+</html>
